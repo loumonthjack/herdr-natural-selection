@@ -1,0 +1,38 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="720" height="144" viewBox="0 0 180 36">
+  <defs>
+    <linearGradient id="mint">
+      <stop stop-color="#006b77"/>
+      <stop offset=".48" stop-color="#008573"/>
+      <stop offset="1" stop-color="#087c89"/>
+    </linearGradient>
+    <linearGradient id="iris">
+      <stop stop-color="#2363ad"/>
+      <stop offset=".5" stop-color="#4d58ae"/>
+      <stop offset="1" stop-color="#863fa2"/>
+    </linearGradient>
+    <g id="pairs" stroke-linecap="round" stroke-width="2.6">
+      <path stroke="#2d7936" d="M-14 11.7v4.6M7 8v8.3M0 30v-10.3"/>
+      <path stroke="#c03556" d="M-14 24.3v-4.6M7 28v-8.3M0 6v10.3"/>
+      <path stroke="#a55d0a" d="M-7 8v8.3M14 24.3v-4.6"/>
+      <path stroke="#2363ad" d="M-7 28v-8.3M14 11.7v4.6"/>
+    </g>
+    <path id="front" d="M0 18C8 11 13 5 22 5S36 11 44 18"/>
+    <path id="back" d="M0 18C8 25 13 31 22 31S36 25 44 18"/>
+  </defs>
+  <g opacity=".9">
+    <use xlink:href="#pairs" x="24"/><use xlink:href="#pairs" transform="translate(68 36) scale(1 -1)"/>
+    <use xlink:href="#pairs" x="112"/><use xlink:href="#pairs" transform="translate(156 36) scale(1 -1)"/>
+  </g>
+  <g fill="none" stroke-width="2.6" stroke-linecap="round">
+    <g opacity=".77">
+      <use xlink:href="#back" x="2" stroke="url(#iris)"/>
+      <use xlink:href="#back" x="46" stroke="url(#mint)"/>
+      <use xlink:href="#back" x="90" stroke="url(#iris)"/>
+      <use xlink:href="#back" x="134" stroke="url(#mint)"/>
+    </g>
+    <use xlink:href="#front" x="2" stroke="url(#mint)"/>
+    <use xlink:href="#front" x="46" stroke="url(#iris)"/>
+    <use xlink:href="#front" x="90" stroke="url(#mint)"/>
+    <use xlink:href="#front" x="134" stroke="url(#iris)"/>
+  </g>
+</svg>

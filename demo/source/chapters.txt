@@ -1,0 +1,29 @@
+;FFMETADATA1
+title=Natural Selection — What survives the test?
+artist=Natural Selection for Herdr
+comment=An animated walkthrough of a fictional Jira ticket. The checkout results come from a local SQLite simulation.
+[CHAPTER]
+TIMEBASE=1/1000
+START=0
+END=10000
+title=The forest
+[CHAPTER]
+TIMEBASE=1/1000
+START=10000
+END=23000
+title=From moths to code
+[CHAPTER]
+TIMEBASE=1/1000
+START=23000
+END=46000
+title=Jira board
+[CHAPTER]
+TIMEBASE=1/1000
+START=46000
+END=68500
+title=Testing the fixes
+[CHAPTER]
+TIMEBASE=1/1000
+START=68500
+END=88000
+title=Review

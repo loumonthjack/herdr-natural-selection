@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1800" height="1800" viewBox="0 0 1440 1440">
+  <defs>
+    <radialGradient id="tide" cx=".81" cy=".78" r=".56">
+      <stop stop-color="#2389a3" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#2389a3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#79efda" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#61afef" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="strand" x2="0" y2="1">
+      <stop stop-color="#388bd0"/>
+      <stop offset=".48" stop-color="#39bda9"/>
+      <stop offset="1" stop-color="#2bacb9"/>
+    </linearGradient>
+    <linearGradient id="other" x2="0" y2="1">
+      <stop stop-color="#768edb"/>
+      <stop offset=".5" stop-color="#b571d0"/>
+      <stop offset="1" stop-color="#3784cc"/>
+    </linearGradient>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="18" r="1.7" fill="#a3ddff"/>
+    </pattern>
+    <g id="ring" fill="none">
+      <ellipse rx="178" ry="65" stroke="url(#strand)" stroke-width="4"/>
+      <ellipse rx="189" ry="75" stroke="#aeceff" stroke-width="2" stroke-dasharray="3 10"/>
+      <circle cx="154.16" cy="32.5" r="27" fill="url(#glow)"/>
+      <circle cx="154.16" cy="32.5" r="9" fill="#98f7e7"/>
+    </g>
+    <g id="rungs" stroke-width="11" stroke-linecap="round">
+      <path stroke="#e5c07b" d="M32 -47V-8M96 86V8M160 -47V-8"/>
+      <path stroke="#61afef" d="M32 47V8M96 -86V-8M160 47V8"/>
+      <path stroke="#98c379" d="M64 -77V-8M128 77V8"/>
+      <path stroke="#e06c75" d="M64 77V8M128 -77V-8"/>
+    </g>
+    <g id="bend">
+      <path d="M0 0C32 -52 58 -86 96 -86S160 -52 192 0" fill="none" stroke-width="13"/>
+      <path d="M0 0C32 -52 58 -86 96 -86S160 -52 192 0" fill="none" stroke-width="2" transform="translate(0 -16)" stroke-dasharray="2 9"/>
+      <g fill="#f2fcff" stroke-width="5">
+        <circle cx="32" cy="-47" r="7"/><circle cx="64" cy="-77" r="7"/>
+        <circle cx="96" cy="-86" r="7"/><circle cx="128" cy="-77" r="7"/>
+        <circle cx="160" cy="-47" r="7"/>
+      </g>
+    </g>
+    <g id="turn">
+      <use xlink:href="#rungs"/>
+      <use xlink:href="#rungs" transform="translate(192 0) scale(1 -1)"/>
+      <g opacity=".62" transform="scale(1 -1)">
+        <use xlink:href="#bend" stroke="url(#other)"/>
+        <use xlink:href="#bend" x="192" stroke="url(#strand)"/>
+      </g>
+      <use xlink:href="#bend" stroke="url(#strand)"/>
+      <use xlink:href="#bend" x="192" stroke="url(#other)"/>
+    </g>
+    <g id="molecule" fill="#799ec9" stroke="#799ec9">
+      <path d="M0 0l44 -25 44 25v50l-44 25L0 50Zm88 0 44 -25 44 25m-88 50 44 25 44 -25V0l44 -25M0 0l-44 -25M0 50l-44 25" stroke-width="2" fill="none"/>
+      <circle r="6"/><circle cx="44" cy="-25" r="5"/><circle cx="88" cy="50" r="6"/>
+      <circle cx="132" cy="-25" r="5"/><circle cx="176" r="7"/><circle cx="220" cy="-25" r="5"/>
+    </g>
+  </defs>
+  <rect width="1440" height="1440" fill="url(#tide)"/>
+  <path d="M540 1080V792H720V612H936V468H1440V1440H360V1080Z" fill="url(#dots)" opacity=".38"/>
+  <g opacity=".48">
+    <use xlink:href="#molecule" transform="translate(1100 540) rotate(-16)"/>
+    <use xlink:href="#molecule" transform="translate(1155 1258) scale(1.5) rotate(10)"/>
+    <use xlink:href="#molecule" transform="translate(416 1108) scale(.85) rotate(12)"/>
+  </g>
+  <g transform="translate(866 834) rotate(-14)">
+    <circle r="210" fill="url(#glow)" opacity=".45"/>
+    <circle r="195" fill="none" stroke="#61afef" stroke-width="3" stroke-dasharray="2 15"/>
+    <use xlink:href="#ring"/>
+    <use xlink:href="#ring" transform="rotate(120)"/>
+    <use xlink:href="#ring" transform="rotate(240)"/>
+    <circle r="43" fill="#e5c07b" opacity=".3"/>
+    <circle r="30" fill="#ffd584"/>
+    <circle r="13" cx="-7" cy="-7" fill="#fff5ce"/>
+  </g>
+  <g transform="translate(1104 1044) rotate(-41)" stroke-linecap="round">
+    <use xlink:href="#turn" x="-768"/>
+    <use xlink:href="#turn" x="-384"/>
+    <use xlink:href="#turn"/>
+    <use xlink:href="#turn" x="384"/>
+  </g>
+</svg>

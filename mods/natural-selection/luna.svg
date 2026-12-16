@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="168" height="156" viewBox="-28 -24 56 52" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="silk" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#ffe3a6"/><stop offset=".36" stop-color="#91ffe3"/><stop offset="1" stop-color="#39b7ba"/>
+    </linearGradient>
+    <g id="wing" stroke="#14384a" stroke-width="2.1" stroke-linejoin="round">
+      <path d="M1 -4 Q19 -4 17 7 C16 13 8 12 14 25 Q7 22 6 13 Q2 13 1 4Z" fill="#77ded2"/>
+      <path d="M1 -7 Q9 -16 25 -16 C25 -3 21 6 14 6 Q5 5 1 1Z" fill="url(#silk)"/>
+      <path d="M1 -6 Q9 -14 24 -15" stroke="#8b4a62" fill="none"/>
+      <circle cx="14" cy="-4" r="3.6" fill="#ffbf69" stroke-width="1.6"/>
+      <circle cx="14" cy="-4" r="1.7" fill="#163446" stroke="none"/>
+      <path d="M1 -8 Q2 -17 8 -20" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+      <path d="M5 1 L13 6" stroke="#efffcb" stroke-width="1.25"/>
+    </g>
+  </defs>
+  <use xlink:href="#wing"/><use xlink:href="#wing" transform="scale(-1 1)"/>
+  <ellipse cy=".5" rx="2.8" ry="10" fill="#ffeac1" stroke="#14384a" stroke-width="1.8"/>
+  <circle cy="-8" r="3.3" fill="#263444"/>
+</svg>

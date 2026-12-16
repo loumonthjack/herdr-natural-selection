@@ -1,0 +1,12 @@
+{
+  "place": "none",
+  "title": "Agent actions",
+  "overlay": { "kind": "dialog", "width": 474, "height": 376 },
+  "palette": [
+    { "title": "Agent actions", "group": "Natural Selection", "command": "mod.open", "args": { "name": "natural-actions" }, "words": "auto actions full auto limited manual approvals permissions" }
+  ],
+  "cloned_from": {
+    "name": "new-menu",
+    "version": "0.1.21"
+  }
+}

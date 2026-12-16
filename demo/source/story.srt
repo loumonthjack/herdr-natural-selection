@@ -1,0 +1,120 @@
+1
+00:00:00,350 --> 00:00:04,250
+[Music] Two moths rest on dark bark.
+Which one will the bird spot?
+
+2
+00:00:04,500 --> 00:00:09,850
+The pale moth disappears. Dark wings
+help the other moth stay hidden.
+
+3
+00:00:10,100 --> 00:00:12,500
+Moths have different wing patterns.
+Agents try different fixes.
+
+4
+00:00:12,550 --> 00:00:15,050
+Dark wings hide better here.
+Tests reveal which fixes work.
+
+5
+00:00:15,100 --> 00:00:17,950
+Offspring can inherit dark wings.
+We keep the fix and its tests.
+
+6
+00:00:18,100 --> 00:00:22,850
+One double-click on Buy creates two
+orders. We only want one.
+
+7
+00:00:23,100 --> 00:00:27,350
+On the Jira board, open LUNA-17
+and read the checkout bug report.
+
+8
+00:00:27,650 --> 00:00:30,800
+Pick an agent or let Astra
+coordinate the team with Auto.
+
+9
+00:00:30,850 --> 00:00:33,900
+Choose a model and effort level.
+Here we use Astra on High.
+
+10
+00:00:34,150 --> 00:00:36,900
+Choose Full auto, Limited or Manual.
+
+11
+00:00:36,950 --> 00:00:39,400
+Limited lets agents make routine edits.
+Extra access can require approval.
+
+12
+00:00:39,650 --> 00:00:42,000
+Plan alone keeps the agent read-only.
+
+13
+00:00:42,050 --> 00:00:45,900
+Add Do work and Review.
+Delegate in an isolated worktree.
+
+14
+00:00:46,100 --> 00:00:51,350
+Astra gives each agent a tab.
+Click a number around the atom to switch.
+
+15
+00:00:51,600 --> 00:00:56,350
+Hydrogen reproduces the bug.
+Sol locks the button after one click.
+
+16
+00:00:56,650 --> 00:00:59,450
+Sonnet simulates a lost reply.
+The app retries the order.
+
+17
+00:00:59,500 --> 00:01:02,400
+The button stays locked.
+The retry still creates a second order.
+
+18
+00:01:02,650 --> 00:01:05,600
+Sol gives each checkout a unique key.
+
+19
+00:01:05,650 --> 00:01:08,350
+The retry uses the same key
+and gets the original order back.
+
+20
+00:01:08,650 --> 00:01:11,400
+Astra compares the order counts
+for double-clicks and retries.
+
+21
+00:01:11,450 --> 00:01:14,350
+Only fix B gives us one order
+in both tests. Keep the unique key.
+
+22
+00:01:14,650 --> 00:01:17,400
+Open Mutations to review the changes.
+
+23
+00:01:17,450 --> 00:01:20,850
+The view switches to light mode.
+The fix and the new test appear together.
+
+24
+00:01:21,150 --> 00:01:24,900
+The next release keeps both.
+If the bug returns, the test catches it.
+
+25
+00:01:24,950 --> 00:01:27,900
+A luna moth settles above the title.
+Natural Selection for Herdr. [Music fades]

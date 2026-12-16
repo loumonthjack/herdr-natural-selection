@@ -1,0 +1,28 @@
+.DS_Store
+*.error
+*.log
+.env
+.env.*
+__pycache__/
+*.py[cod]
+mods/*/gpui-kit.d.ts
+mods/*/jsconfig.json
+# Keep the running app and worktrees out of the release.
+/data/
+/natural-selection-runs/
+/layouts/.state/
+/shared.json
+/installed.json
+/keys.json
+/settings.json
+/programs.json
+/view.json
+/window*.json
+/seen.json
+# Local movie builds
+/demo/source/film
+/demo/source/score
+/demo/source/*.mp4
+/demo/source/*.f32
+/demo/source/scene-*.png
+/demo/source/Cover.jpg

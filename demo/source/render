@@ -1,0 +1,4 @@
+#!/bin/bash
+set -eo pipefail
+sh build
+./film render | ffmpeg -hide_banner -loglevel error -f rawvideo -pix_fmt bgra -s 1920x1080 -framerate 30 -i - -an -c:v libx264 -threads 5 -preset fast -crf 15.5 -vf 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p' -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart -y picture.mp4

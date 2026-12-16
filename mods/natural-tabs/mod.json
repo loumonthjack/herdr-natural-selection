@@ -1,0 +1,13 @@
+{
+  "place": "none",
+  "title": "Natural Selection tabs",
+  "palette": [
+    { "title": "Agent actions · Full auto", "group": "Natural Selection", "command": "natural-tabs.actions-full-auto", "words": "auto actions automatic permissions approvals" },
+    { "title": "Agent actions · Limited", "group": "Natural Selection", "command": "natural-tabs.actions-limited", "words": "auto actions permissions approvals" },
+    { "title": "Agent actions · Manual", "group": "Natural Selection", "command": "natural-tabs.actions-manual", "words": "auto actions permissions approvals" }
+  ],
+  "cloned_from": {
+    "name": "sheet-tabs",
+    "version": "0.1.21"
+  }
+}

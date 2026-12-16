@@ -38,6 +38,10 @@ Variants are ordinary tabs. They can share the same files. Isolate only changes 
 
 Open **Field guide** from the toolbar for a quick reminder. To use Herdr’s standard labels, turn off **Natural Selection terms** in **Settings → Look**.
 
+### Hatch Luna
+
+With **Sidebar artwork** and **Tab orbit** enabled, expand the sidebar and look above the orbit on the right. Click the painted egg to hatch Luna. Click Luna or the DNA strand to let her land, then again to wake her. Right-click the strand to reset. You can also search for **Luna** in the command palette.
+
 ## Agent actions
 
 Press **⌘⇧P** and search for **Agent actions**. Choose a mode directly or open the picker and use ↑, ↓ and Return. The same picker is available from the mode button on the toolbar, the **+** menu and the Jira board.

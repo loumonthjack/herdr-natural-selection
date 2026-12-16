@@ -18,6 +18,8 @@ The 88-second film uses an original score and on-screen text. The optional Engli
 
 LUNA-17 is fictional. The animation uses a Herdr demo board capture and enlarged reconstructions of controls. The agent sessions are illustrated. Rendering the film does not connect to Jira, run coding agents or change Herdr settings.
 
+The dark and light Habitat screenshots, Mutations and Isolate were captured in Herdr with local scripts reporting simulated agent activity. The test output comes from a local checkout project.
+
 The counts come from an in-memory SQLite simulation. The original checkout creates two orders in both scenarios. Locking the button prevents the second click, but an automatic retry still creates a duplicate. Adding a unique key lets the retry retrieve the original order.
 
 ## Rebuild
@@ -35,8 +37,8 @@ The first command checks the six counts and updates `source/results.h`. The expo
 
 Open the [demo](index.html) and select **Hatch the egg** beside the film. The painted shell splits open and Luna flies around the atom. In the [orbit close-up](index.html#easter-egg), select the DNA strand to let her land. Select **Reset** to hatch the egg again. **Open pixel-art reveal** shows the full Herdr window. Keyboard users can Tab to each button and press Enter.
 
-In Herdr, use the Natural Selection layout with **Sidebar artwork** and **Tab orbit** enabled in Settings → Look. Expand the sidebar to its usual width. Click the moth or DNA strand to cycle through flight, rest and wake. The landing corner can change.
+In Herdr, use the Natural Selection layout with **Sidebar artwork** and **Tab orbit** enabled in Settings → Look. Expand the sidebar to its usual width. Click the painted egg or the DNA strand to hatch Luna. Click the moth or the strand to let her land, then click again to wake her. Right-click the strand to reset. Both controls are also in the command palette under **Luna**.
 
 [Clue](screenshots/12-easter-egg-clue.png) · [Flight](screenshots/13-easter-egg-flight.png) · [Landing](screenshots/14-easter-egg-landing.png)
 
-These are full-window Herdr captures. The demo terminal prints [field notes and pixel art](source/luna/luna.py). The interactive page adds a [painted egg](source/luna/egg.svg) to the gallery and animates the skin’s moth over a separate frame of the same window. The gallery’s Open PNG links always show the native screenshots. Reduced motion keeps all three views available without animation.
+These are full-window Herdr captures. The demo terminal prints [field notes and pixel art](source/luna/luna.py). The painted egg in the Habitat, Mutations and Clue screenshots is part of the native skin. The interactive page animates the [shell](source/luna/egg.svg) and moth over a separate frame of the same window. The gallery’s Open PNG links always show the native screenshots. Reduced motion keeps all three views available without animation.

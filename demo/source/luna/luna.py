@@ -12,12 +12,12 @@ note(paint('NATURAL SELECTION', '1;36')+paint('   /   FIELD NOTES      01', '34'
 note(paint('─'*51, '34'))
 note('')
 if len(argv)==1:
-    note(paint('One visitor has no number.', '1'))
+    note(paint('One shape has no number.', '1'))
     note('')
     note('The numbers around the atom belong to tabs.')
-    note('Look for something with wings.')
+    note('Find the painted egg above tab 2.')
     note('')
-    note(paint('←   Try the DNA strand below the atom.', '1;36'))
+    note(paint('←   Click the egg or the DNA strand to hatch it.', '1;36'))
 else:
     wing = [
         "            g   ",

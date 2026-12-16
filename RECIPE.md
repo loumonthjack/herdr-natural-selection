@@ -2,7 +2,9 @@
 
 A project is a Habitat. Each tab is a Variant, a place to try an approach to the same problem. Pick one around the atom, follow the agents in the Population list and review their changes in Mutations. The DNA strand represents what the next release inherits. A test from a discarded approach can outlive the fix that inspired it.
 
-![Natural Selection](preview.png)
+![Natural Selection with the checkout tests open and three agents in Population](preview.png)
+
+*The preview shows a fictional ticket in Herdr Desktop. Local scripts simulate the activity of Hydrogen, Sol and Sonnet. The checkout tests run locally.*
 
 ## What you see
 
@@ -17,7 +19,7 @@ A project is a Habitat. Each tab is a Variant, a place to try an approach to the
 - Hovering a control reveals its label and accent. Drag the boundary between Habitats and Population to resize. The sidebar button folds to a rail or hides the column, according to Look settings. Pin agents, expand their helpers and click an agent to focus it. A helper that needs attention appears even in a folded group.
 - **Working** spins blue (#82c6ff dark, #195ea3 light). **Blocked** shows an amber Needs you badge or exclamation (#ffca85, #904508). **Done** is a solid green dot (#a7db8b, #246636). **Idle** is a hollow purple dot (#c5b2ef, #6b4995). The toolbar calls working and idle Adapting and Dormant when custom terms are on.
 - Genome and Mutations share one side panel. Selecting the visible panel again closes it. Remember the selection per Habitat. Isolate hides the side panels. Restore remembers the prior view and only restores a project panel in its original Habitat.
-- Luna flutters near a random corner. Click the moth or the DNA strand to send her across the orbit, land her at a different corner, then wake her. Her wings and horizontal and vertical motion have separate periods. The painted egg and pixel portrait belong to the browser demo.
+- A painted egg bobs at the upper right of the orbit. Click it or the DNA strand to split the shell and send Luna flying. Click Luna or the strand to let her land in a different corner, then click again to wake her. Right-click the strand to reset. Both actions are also available under **Luna** in the command palette. The pixel portrait is part of the demo terminal.
 - The plus menu launches terminals or installed agents. Number keys choose launchers. The Agent actions picker supports arrows and Return. Full auto, Limited and Manual apply to future supported launches. The Field guide opens Look settings. Leave the user’s keys intact, including their palette and layout-switch bindings.
 - The Jira board shows open assignments in To do, In progress and In review. All adds Done. Search by title or key. Select a card for its brief and settings. The agent, model, effort, folder and Plan, Review and Do work choices follow each ticket. A narrow window switches between the cards and the inspector.
 - Delegation requires a folder, a compatible executable and a selected task. Without Do work, open a read-only session. With Do work, route to one project for direct work or at most three sequential steps for Auto. Reuse a worktree for steps on the same project. A separate Auto review reads the changes. Show progress, input requests and the active tab. Results ready means the turns finished. The user still reviews the diff and tests.
@@ -45,7 +47,8 @@ root (row)
     tabs                        natural-tabs
 ```
 
-- **natural-selection** reads `spaces()`, `panes()`, `settings()`, `layoutOptions()` and `theme()`. Place satellites on an ellipse centered at (130, 84) with radii 100 and 58. Use `tab.select` and `mod.open` for the built-in picker. Draw paired SVG assets and animate `luna.svg` with native loops of 7800 and 3900 ms for flight and 315 ms for wing width.
+- **natural-selection** reads `spaces()`, `panes()`, `settings()`, `layoutOptions()` and `theme()`. Place satellites on an ellipse centered at (130, 84) with radii 100 and 58. Use `tab.select` and `mod.open` for the built-in picker. Keep the atom and tab buttons above the animation.
+- **Luna.** Fit `egg-crown.svg` and `egg-base.svg` into one 28 × 42 px frame. Separate the halves along the gold zigzag and fade them out. Keep `luna.svg` at the seam for 450 ms before expanding its flight area. Native loops control horizontal and vertical motion (7800 and 3900 ms) and wing width (315 ms). Handle `natural-selection.luna` and `natural-selection.reset-egg` through `nextCommand()` with the same handlers as the pointer controls.
 - **natural-side** adapts sheet-side. Use the part props above and a menu prop for context popups. Read machine, space, tab, agent and terminal state. Publish keyboard order with `setAgentOrder`. Use `pane.focus`, `terminal.peek`, `terminal.pin`, space commands, `watchFolder`, `hc` and Git to track projects, branches and helpers.
 - **natural-tabs** adapts sheet-tabs. The toolbar listens with `nextCommand()` for the three mode commands. The dock owns scrolling, panel choices and hidden-tab popup lists. Use `layout.show`, `layout.hide`, `layout.resize`, `layout.select`, `pane.split`, `pane.zoom` and tab commands. Keep scroll position and panel state across renders.
 - **natural-actions** opens a 474 × 376 dialog or a 250 × 512 popup with `launcher: true`. Use `knownAgents()`, `tab.new`, `space.new` and the shipped worktree dialog. Share `natural.actions` through `shared()` and `setShared()`. Limited is the fallback. Keep custom launcher arguments intact.
@@ -65,7 +68,7 @@ root (row)
 ## Done when
 
 1. Check all six mods and switch to Natural Selection. Confirm there are no load errors and that the previous layout and keyboard bindings still work.
-2. Test both appearances and the compact sidebar. Open nine tabs and select one on the second orbit page. Test the picker, Luna, the dock, focus restoration and the Field guide.
+2. Test both appearances and the compact sidebar. Open nine tabs and select one on the second orbit page. Test the picker, dock, focus restoration and Field guide. Hatch, land, wake and reset Luna with the pointer and the palette. Confirm that the tab buttons still work.
 3. Test mode selection by keyboard and the plus menu. Confirm new sessions receive the chosen policy and existing sessions keep theirs.
 4. Run the offline tests in the README. Confirm that switching Jira sites keeps same-key tickets separate, an invalid plan cannot start workers and a failed worker stops review.
 5. With a sample ticket, verify that the board starts without a project folder, that dropdowns open beside the chosen field and that card and inspector checkboxes agree. Test Plan alone before authorizing any edits.

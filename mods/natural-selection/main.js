@@ -1,27 +1,56 @@
 import { View, div, image, svg } from "gpui-kit";
 import { h_flex, v_flex } from "gpui-base";
-import { layoutOptions, panes, run, settings, spaces, theme } from "herdr";
+import { checking, nextCommand, layoutOptions, panes, run, settings, spaces, theme } from "herdr";
 
 const glyph = name => svg(`mods/workspace-chrome/${name}.svg`).size(15).flex_none();
 const stop = (_event, cx) => cx.stop_propagation();
 const pageSize = 8;
 const states = { working: "Working", blocked: "Needs you", done: "Done", idle: "Idle" };
 
-// The moth stays behind the atom and the real tab buttons. Two different
-// native periods trace a drifting flight path without JS animation timers.
+const action = { egg: "Hatch Luna", flying: "Let Luna land", resting: "Wake Luna" };
+
+// Keep the same two native layers mounted so GPUI can animate both halves
+// of the zigzag seam without a JS redraw loop.
+function shell(phase, scale, toggle) {
+  const closed = phase === "egg";
+  const piece = (part, dx, dy) => div().id("shell-" + part)
+    .absolute().left((closed ? 5 : 5 + dx) * scale).top((closed ? 0 : dy) * scale)
+    .w(28 * scale).h(42 * scale).opacity(closed ? 1 : 0)
+    .transition("left", { duration: 540, easing: "ease-out" })
+    .transition("top", { duration: 540, easing: "ease-out" })
+    .transition("opacity", { duration: 260, delay: closed ? 0 : 270 })
+    .child(image("mods/natural-selection/egg-" + part + ".svg").size_full());
+  return div().id("luna-egg").absolute().left(221 * scale).top(0)
+    .w(38 * scale).h(44 * scale)
+    .when(closed, b => b.cursor_pointer().accessibility_label(action.egg)
+      .tooltip("Hatch Luna · Click the egg or the DNA strand")
+      .on_mouse_down("left", stop).on_click(toggle))
+    .child(div().absolute().left(0).top(0).size_full()
+      .when(closed, b => b.loop("top", {from:0, to:2 * scale, period:2200}))
+      .child(piece("crown", -8, -15)).child(piece("base", -3, 17)));
+}
+
+// Native loops share a clock. Limit the range to the egg while the shell
+// splits, then open it up so the first visible motion starts at the crack.
 function luna(phase, corner, scale, toggle) {
-  const flying = phase === 1, resting = phase === 2;
-  const x = (corner & 1) ? 228 : 6;
-  const y = (corner & 2) ? 139 : 3;
+  const flying = phase === "flying";
   const move = (from, to, period) => ({from: from * scale, to: to * scale, period});
-  const size = 26 * scale;
-  return h_flex().id("luna").absolute().left(x * scale).top(y * scale).size(size)
-    .items_center().justify_center().cursor_pointer().on_mouse_down("left", stop).on_click(toggle)
-    .accessibility_label(resting ? "Wake the moth" : "Change the moth’s flight")
-    .when(!resting, b => b.loop("left", flying ? move(5,229,7800) : move(x,x + (x > 100 ? -27 : 27),5100))
-      .loop("top", flying ? move(2,139,3900) : move(y,y + (y > 80 ? -13 : 13),2100)))
+  const spread = {duration: 850, delay: 450, easing: "ease-in-out"};
+  const size = 28 * scale;
+  const moth = h_flex().id("luna").absolute().left(0).bottom(0).size(size)
+    .items_center().justify_center().opacity(phase === "egg" ? 0 : 1)
+    .transition("opacity", {duration: 180, delay: flying ? 100 : 0})
+    .when(phase !== "egg", b => b.cursor_pointer().on_mouse_down("left", stop).on_click(toggle)
+      .accessibility_label(action[phase]).tooltip(action[phase]))
     .child(image("mods/natural-selection/luna.svg").flex_none().w(size).h(size * .93)
-      .when(!resting, b => b.loop("width",move(flying ? 9 : 16,26,flying ? 315 : 720))));
+      .when(flying, b => b.loop("width", move(10, 28, 315))));
+  return div().id("luna-range").absolute().right(6 * scale).top(6 * scale)
+    .w(flying || !(corner & 1) ? 249 * scale : size)
+    .h(flying || (corner & 2) ? 159 * scale : size)
+    .transition("width", flying ? spread : 260).transition("height", flying ? spread : 260)
+    .child(div().absolute().right(0).top(0).size_full().max_w_full().max_h_full()
+      .when(flying, b => b.loop("width", move(28, 249, 7800)).loop("height", move(28, 159, 3900)))
+      .child(moth));
 }
 
 function title(t, size) {
@@ -68,9 +97,32 @@ function satellite(t, tab, lead, size, fieldTerms) {
 }
 
 export default class NaturalSelection extends View {
-  init() {
-    this.corner = Math.floor(Math.random() * 4);
-    this.phase = 0;
+  init(_props, cx) {
+    this.corner = 1;
+    this.phase = "egg";
+    if (!checking()) cx.spawn(async cx => {
+      for (;;) {
+        const command = await nextCommand();
+        if (command === "luna") this.advance(cx);
+        if (command === "reset-egg") this.resetEgg(cx);
+      }
+    });
+  }
+
+  advance(cx) {
+    if (this.phase === "flying") {
+      this.corner = (this.corner + 1 + Math.floor(Math.random() * 3)) % 4;
+      this.phase = "resting";
+    } else {
+      this.phase = "flying";
+    }
+    cx.notify();
+  }
+
+  resetEgg(cx) {
+    this.phase = "egg";
+    this.corner = 1;
+    cx.notify();
   }
 
   render() {
@@ -119,14 +171,11 @@ export default class NaturalSelection extends View {
     }
 
     const scale = Math.min(1, (width - 4) / 260);
-    const toggle = (_event, cx) => {
-      this.phase = (this.phase + 1) % 3;
-      if (this.phase === 2) this.corner = (this.corner + 1 + Math.floor(Math.random() * 3)) % 4;
-      cx.notify();
-    };
+    const toggle = (_event, cx) => this.advance(cx);
     const orbit = div().relative().flex_none().w(260 * scale).h(168 * scale)
       .child(asset("tracks").size_full())
       .child(luna(this.phase, this.corner, scale, toggle))
+      .child(shell(this.phase, scale, toggle))
       .child(h_flex().absolute().left(98 * scale).top(52 * scale).size(64 * scale)
         .id("atom-picker").rounded_full().cursor_pointer().hover(s => s.bg(t.accent + "18"))
         .tooltip(field_terms ? "Find a variant or habitat · Tabs and spaces" : "Find a tab or space")
@@ -149,7 +198,9 @@ export default class NaturalSelection extends View {
         .when(pages > 1, el => el.child(arrow(1, "chevron-right", "Next group of tabs"))))
       .child(orbit)
       .child(h_flex().id("helix").w(120).h(24).flex_none().cursor_pointer()
-        .accessibility_label("Change the moth’s flight").on_mouse_down("left", stop).on_click(toggle)
+        .accessibility_label(action[this.phase]).tooltip(action[this.phase] + " · Right-click to reset the egg")
+        .on_mouse_down("right", (e, cx) => { stop(e, cx); this.resetEgg(cx); })
+        .on_mouse_down("left", stop).on_click(toggle)
         .child(asset("helix").size_full()));
   }
 }

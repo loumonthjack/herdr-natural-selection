@@ -75,7 +75,7 @@ footer{padding-bottom:42px;color:var(--sub)}
 .luna-air{position:absolute;inset:0;background:url("source/luna/orbit.png") center/100% 100% no-repeat;border-radius:inherit;pointer-events:none;overflow:hidden}
 .luna-fly{position:absolute;width:3.4%;height:5.15%;background:url("source/luna/luna.svg") center/contain no-repeat;filter:drop-shadow(0 0 4px #83ffdb94);animation:drift 7.8s ease-in-out infinite, flutter .315s ease-in-out infinite alternate;transform-origin:center}
 @keyframes drift{
-  0%,100%{left:22.9%;top:12.3%}
+  0%,100%{left:22.9%;top:13.7%}
   14%{left:18%;top:28%}
   28%{left:11.2%;top:35.4%}
   40%{left:5.5%;top:25.8%}
@@ -115,20 +115,24 @@ footer{padding-bottom:42px;color:var(--sub)}
 #luna-stage .image{position:absolute;left:0;top:-20.1729%;width:368.1592%;border-radius:0;outline:none}
 #luna-stage .luna-fly{width:3.6%;height:5.55%}
 #luna-stage .luna-air{background-size:100% 100%}
-/* The pointed end is at the top. Leave the SVG's 2:3 proportions intact. */
+/* The PNGs already show the native egg. Only paint the shell during the split. */
 .luna-target{position:absolute;pointer-events:none;left:var(--mx);top:var(--my);transform:translate(-50%,-50%);z-index:1}
-.shell{width:clamp(2.36%,15px,3.35%);aspect-ratio:2/3}
-.shell,.luna-icon img{filter:drop-shadow(0 2px 2px #031a28bf) drop-shadow(0 0 6px #ffc56850)}
-.shell::before,.hatching::after{content:"";position:absolute;inset:0;background:url("source/luna/egg.svg") center/contain no-repeat}
-#luna-stage .shell,.full-box .shell[data-clue]{width:3.8%;min-width:19px}
+.shell{width:1.892%;aspect-ratio:2/3;border-radius:50% 50% 49% 49% / 64% 64% 36% 36%}
+.shell[data-clue]{width:2.838%}
+.shell:not(.hatching){box-shadow:0 0 10px 1px #ffcb6a66}
+.hatching,.luna-icon img{filter:drop-shadow(0 2px 2px #031a28bf) drop-shadow(0 0 6px #ffc56850)}
+.hatching::before,.hatching::after{content:"";position:absolute;inset:0;background:url("source/luna/egg.svg") center/contain no-repeat}
 .perch{width:3.5%;aspect-ratio:1}
 .perch::before{content:"";position:absolute;width:24%;aspect-ratio:.76;right:0;top:-8%;background:#ffdc92;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-.on-luna .shell,.launch-luna:hover img{filter:drop-shadow(0 1px 2px #031a28) drop-shadow(0 0 9px #ffd480d9)}
+.on-luna .shell:not(.hatching){outline:2px solid #ffdc83;outline-offset:3px}
+.launch-luna:hover img{filter:drop-shadow(0 1px 2px #031a28) drop-shadow(0 0 9px #ffd480d9)}
 .on-luna .perch::before{background:#fff2bb;scale:1.4}
 #luna-stage .hotspot::after{z-index:3}
 @media(prefers-reduced-motion:no-preference){
-  .luna-icon img,.shell:not(.hatching)::before{transform-origin:50% 93%;animation:wobble 2.3s ease-in-out 2}
-  .launch-luna:hover img,.on-luna .shell:not(.hatching)::before{animation:wobble 1.45s ease-in-out infinite}
+  .luna-icon img{transform-origin:50% 93%;animation:wobble 2.3s ease-in-out 2}
+  .launch-luna:hover img{animation:wobble 1.45s ease-in-out infinite}
+  .shell:not(.hatching){animation:glow 2.2s ease-in-out 3}
+  @keyframes glow{50%{box-shadow:0 0 15px 3px #ffcb6aa6}}
   /* Matching edges along the gold stripe split as Luna emerges. */
   .hatching::before{clip-path:polygon(0 0,100% 0,100% 52%,90% 47%,71% 59%,50% 47%,29% 59%,10% 47%,0 52%);animation:lift-shell 1s ease-in both}
   .hatching::after{clip-path:polygon(0 52%,10% 47%,29% 59%,50% 47%,71% 59%,90% 47%,100% 52%,100% 100%,0 100%);animation:drop-shell 1s ease-in both}
@@ -191,7 +195,7 @@ footer{padding-bottom:42px;color:var(--sub)}
   </div>
   <div id="luna-stage">
     <a class="capture" data-phase="0" href="screenshots/12-easter-egg-clue.png" data-title="Easter egg · Field notes" aria-label="Enlarge the Easter egg clue">
-      <div class="image"><img src="screenshots/12-easter-egg-clue.png" width="2960" height="1820" alt="In the Canopy Habitat, an unnumbered visitor perches above the second tab. The terminal points to the DNA strand."></div>
+      <div class="image"><img src="screenshots/12-easter-egg-clue.png" width="2960" height="1820" alt="In Canopy, a painted turquoise egg sits above tab 2. The terminal explains how to hatch it."></div>
     </a>
     <a class="capture" data-phase="1" href="screenshots/13-easter-egg-flight.png" data-title="Easter egg · Luna in flight" aria-label="Enlarge Luna in flight">
       <div class="image"><img src="screenshots/13-easter-egg-flight.png" width="2960" height="1820" alt="The little luna moth flies above the atom. The demo terminal reveals a large pixel-art portrait of the moth."></div>
@@ -200,7 +204,7 @@ footer{padding-bottom:42px;color:var(--sub)}
       <div class="image"><img src="screenshots/14-easter-egg-landing.png" width="2960" height="1820" alt="Luna rests at the lower right of the orbit, above the DNA helix."></div>
     </a>
   </div>
-  <p class="hint">In Herdr, turn on <strong>Sidebar artwork</strong> and <strong>Tab orbit</strong> under Settings → Look. Expand the sidebar and click the moth or DNA strand.</p>
+  <p class="hint">In Herdr, turn on <strong>Sidebar artwork</strong> and <strong>Tab orbit</strong> under Settings → Look. Click the painted egg to hatch Luna. Right-click the DNA strand to reset.</p>
 </section>
 <section id="app">
 <div class="compare">
@@ -208,14 +212,14 @@ footer{padding-bottom:42px;color:var(--sub)}
     <div class="switch" role="group" aria-label="Inside Herdr screenshot">
     <button type="button" aria-pressed="true">Dark</button>
     <button type="button" aria-pressed="false">Light</button></div></div>
-    <p>LUNA-17 has its own Habitat with four tabs, called Variants. Select a number around the atom to switch tabs. Here, 4 opens Review and Genome shows the project files.</p>
+    <p>Each number around the atom opens a tab, called a Variant. In LUNA-17, Hydrogen reproduced the bug, Sol is working on a fix and Sonnet is reviewing it. Variant 4 shows which fix passed both tests.</p>
     <a class="capture" href="screenshots/01-habitat-dark.png" data-title="Habitat in dark mode" aria-label="Enlarge Habitat in dark mode">
-    <div class="image"><img src="screenshots/01-habitat-dark.png" width="2960" height="1820" alt="Dark Natural Selection layout with numbered tabs, a luna moth, a DNA strand, test results and the Genome file browser." loading="eager"></div>
+    <div class="image"><img src="screenshots/01-habitat-dark.png" width="2960" height="1820" alt="Dark mode with three agents in Population, a painted egg above tab 2, checkout tests in tab 4 and Genome open." loading="eager"></div>
     </a>
     <a class="capture" href="screenshots/02-habitat-light.png" data-title="Habitat in light mode" aria-label="Enlarge Habitat in light mode">
-    <div class="image"><img src="screenshots/02-habitat-light.png" width="2960" height="1820" alt="The same checkout project in the light theme with Review selected and Genome open." loading="lazy"></div>
+    <div class="image"><img src="screenshots/02-habitat-light.png" width="2960" height="1820" alt="The same checkout project in light mode with two agents Adapting, one Dormant and Tests selected." loading="lazy"></div>
     </a>
-    </div><p class="hint">Captured in Herdr with a local sample project. Select an image to see the full window. Use the arrow keys to browse. <a class="find-luna" href="#easter-egg">Hatch the egg</a></p>
+    </div><p class="hint">Captured in Herdr with simulated agent activity and real local tests. Select an image to enlarge it. Use the arrow keys to browse. <a class="find-luna" href="#easter-egg">Hatch the egg</a></p>
 <div class="shots"><article><a class="capture" href="screenshots/03-field-guide.png" data-title="Read the Field guide" aria-label="Enlarge Read the Field guide">
     <div class="image" style="--ratio:742/488;--scale:199.4609%;--x:-49.7305%;--y:-43.2377%"><img src="screenshots/03-field-guide.png" width="2960" height="1820" alt="The Field guide pairs Habitat with Space, Variant with Tab, Population with Agents and Mutations with Changes." loading="lazy"></div>
     </a><h3>Read the Field guide</h3><p>Open <strong>Field guide</strong> in the toolbar to translate the layout’s terms. Population lists agents across Habitats.</p></article><article><a class="capture" href="screenshots/04-layout-options.png" data-title="Make the layout yours" aria-label="Enlarge Make the layout yours">
@@ -329,8 +333,8 @@ const states = [
   {label:'Wake Luna', text:'Luna is resting just above the DNA strand. Tap her to fly again, or reset to hatch another egg.'}
 ];
 const spots = {
-  '01': [444,461], '02':[445,439], '10':[436,460],
-  '12': [735,279], '13':[508,276], '14':[735,688]
+  '01': [488,200], '02':[488,200], '10':[488,200],
+  '12': [732,300], '13':[508,276], '14':[735,688]
 };
 const numberOf = link => link.getAttribute('href').split('/').pop().slice(0,2);
 const nextPhase = phase => phase === 1 ? 2 : 1;
@@ -401,8 +405,7 @@ function targetAt(event, surface, link) {
   return area && {area, visitor: area !== strand};
 }
 function marker(key) {
-  // In the four-tab captures, flank the DNA strand with the egg and the original moth.
-  const [x,y] = key === '12' || key === '14' ? spots[key] : [78,482];
+  const [x,y] = spots[key];
   const target = document.createElement('span');
   target.className = 'luna-target ' + (key === '14' ? 'perch' : 'shell');
   if (key === '12') target.dataset.clue = '';

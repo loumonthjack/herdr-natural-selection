@@ -1,1 +1,18 @@
-{ "place": "none", "title": "Natural Selection" }
+{
+  "place": "none",
+  "title": "Natural Selection",
+  "palette": [
+    {
+      "title": "Luna · Hatch, land or wake",
+      "group": "Natural Selection",
+      "command": "natural-selection.luna",
+      "words": "easter egg moth dna flight"
+    },
+    {
+      "title": "Luna · Reset egg",
+      "group": "Natural Selection",
+      "command": "natural-selection.reset-egg",
+      "words": "replay easter egg moth dna"
+    }
+  ]
+}

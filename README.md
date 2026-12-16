@@ -6,7 +6,9 @@ Natural Selection is a [Herdr Desktop](https://herdr.dev/) layout for working wi
 
 [Install](#install) · [Jira and agents](#jira-and-agents) · [Field guide](layouts/natural-selection.md) · [Gallery recipe](RECIPE.md) · [Film in 720p](demo/Natural-Selection-720p.mp4)
 
-![Natural Selection in dark mode with four variants around the atom, checkout test results and the file browser](preview.png)
+![Natural Selection in Herdr with three agents in Population, a painted egg above the orbit, four tabs and checkout tests](preview.png)
+
+*LUNA-17 in Herdr Desktop. Local scripts simulate the three agents’ activity. The terminal shows real SQLite test results from the sample checkout.*
 
 ## Take the tour
 
@@ -38,7 +40,7 @@ The installer uses the Python standard library and runs `herdr-app check` on all
 2. Open **Field guide** for the terms. Use **Settings → Look** to turn off the custom vocabulary, adjust artwork or change pane gaps.
 3. Open **Genome** to browse files and **Mutations** to review a Git diff.
 4. Click **Isolate** for more terminal space. **Restore** brings the panels back.
-5. Click the DNA strand under the atom to change Luna’s flight. Widen the sidebar if the strand is hidden.
+5. Click the painted **egg** above the orbit to hatch Luna. Click the DNA strand to land or wake her. Right-click the strand to reset, or search for **Luna** in the command palette.
 
 ## Jira and agents
 
@@ -64,6 +66,7 @@ The following tests use temporary repositories, simulated providers and local SQ
 python3 -B -m unittest discover -s mods/natural-board/tests
 node mods/natural-board/tests/choices.cjs
 node mods/natural-actions/tests/actions.cjs
+node mods/natural-selection/tests/luna.cjs
 python3 -B demo/source/checkout.py
 ```
 

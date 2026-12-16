@@ -26,3 +26,6 @@ mods/*/jsconfig.json
 /demo/source/*.f32
 /demo/source/scene-*.png
 /demo/source/Cover.jpg
+
+# Local tools for generating web previews
+node_modules/

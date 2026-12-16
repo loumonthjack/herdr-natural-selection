@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Natural Selection · Herdr demo</title>
+<link rel="icon" type="image/svg+xml" href="source/luna/egg.svg">
+<link rel="preload" as="image" href="web/poster.webp" fetchpriority="high">
 <style>
 :root{color-scheme:dark;--bg:#08141d;--line:#2b424d;--fg:#faf6ea;--sub:#bfd1db;--accent:#7ae9cd}
 @media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f3f7f5;--line:#b8ccca;--fg:#122d39;--sub:#405862;--accent:#00675a}}
@@ -34,7 +36,7 @@ strong{color:var(--fg);font-weight:600}
 .hint{font-size:15px;margin:14px 0 0;max-width:none}
 .capture{display:block;cursor:zoom-in;border-radius:12px}
 .image{overflow:hidden;border-radius:11px;position:relative;aspect-ratio:var(--ratio,1480/910);background:#111924;outline:1px solid var(--line)}
-.image img{position:absolute;width:var(--scale,100%);height:auto;top:var(--y,0%);left:var(--x,0%);display:block}
+.image img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .capture:hover .image{outline:2px solid var(--accent)}
 button{cursor:pointer;min-height:44px;font:600 15px/1.2 "Avenir Next",system-ui,sans-serif;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:8px;padding:0 16px}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -72,17 +74,18 @@ footer{padding-bottom:42px;color:var(--sub)}
 #luna-stage .image,.full-box{isolation:isolate}
 .hotspot{cursor:pointer}
 .hotspot:not(.on-luna)::after{content:"";position:absolute;pointer-events:none;left:var(--hx);top:var(--hy);width:var(--hw);height:var(--hh);transform:translate(-50%,-50%);border:2px solid #80efd4;border-radius:100px;box-shadow:0 0 0 2px #06131f70,0 0 16px #7bffdf70}
-.luna-air{position:absolute;inset:0;background:url("source/luna/orbit.png") center/100% 100% no-repeat;border-radius:inherit;pointer-events:none;overflow:hidden}
-.luna-fly{position:absolute;width:3.4%;height:5.15%;background:url("source/luna/luna.svg") center/contain no-repeat;filter:drop-shadow(0 0 4px #83ffdb94);animation:drift 7.8s ease-in-out infinite, flutter .315s ease-in-out infinite alternate;transform-origin:center}
+.luna-air{position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden}
+.flight-path{position:absolute;inset:0;animation:drift 7.8s ease-in-out infinite}
+.luna-fly{position:absolute;width:3.4%;height:5.15%;background:url("source/luna/luna.svg") center/contain no-repeat;filter:drop-shadow(0 0 4px #83ffdb94);animation:flutter .315s ease-in-out infinite alternate;transform-origin:center}
 @keyframes drift{
-  0%,100%{left:22.9%;top:13.7%}
-  14%{left:18%;top:28%}
-  28%{left:11.2%;top:35.4%}
-  40%{left:5.5%;top:25.8%}
-  52%{left:.8%;top:12%}
-  64%{left:7.3%;top:16%}
-  75%{left:12.4%;top:29%}
-  88%{left:21%;top:34.8%}
+  0%,100%{transform:translate(22.9%,13.7%)}
+  14%{transform:translate(18%,28%)}
+  28%{transform:translate(11.2%,35.4%)}
+  40%{transform:translate(5.5%,25.8%)}
+  52%{transform:translate(.8%,12%)}
+  64%{transform:translate(7.3%,16%)}
+  75%{transform:translate(12.4%,29%)}
+  88%{transform:translate(21%,34.8%)}
 }
 @keyframes flutter{from{transform:scaleX(.46) rotate(-9deg)}to{transform:scaleX(1) rotate(6deg)}}
 @media(prefers-reduced-motion:reduce){.luna-air{display:none}.luna-fly{animation:none}}
@@ -105,7 +108,7 @@ footer{padding-bottom:42px;color:var(--sub)}
 #egg-view{padding:0;min-height:44px;border:0;margin-top:10px;font-size:15px;gap:9px;color:var(--accent);text-align:left}
 #egg-view:not([hidden]){display:flex;align-items:center}
 #egg-view:hover #view-label{text-decoration:underline;text-underline-offset:4px}
-.portrait{display:none;width:53px;aspect-ratio:1;border-radius:8px;flex-shrink:0;background:#1b222d url('screenshots/13-easter-egg-flight.png') 43.5% 65%/341% auto no-repeat}
+.portrait{display:none;width:53px;aspect-ratio:1;border-radius:8px;flex-shrink:0;background:#1b222d url('web/13.webp') 43.5% 65%/341% auto no-repeat}
 #egg-view.found .portrait{display:block}
 /* Use the actual native sidebar, keeping all hit testing in original image coordinates. */
 #luna-stage{grid-area:orbit;min-width:0;align-self:center}
@@ -114,7 +117,9 @@ footer{padding-bottom:42px;color:var(--sub)}
 #luna-stage .capture:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 #luna-stage .image{position:absolute;left:0;top:-20.1729%;width:368.1592%;border-radius:0;outline:none}
 #luna-stage .luna-fly{width:3.6%;height:5.55%}
-#luna-stage .luna-air{background-size:100% 100%}
+/* Keep the overlay in native screenshot coordinates, but only fetch the visible sidebar. */
+#luna-stage .image img,.full-box .luna-air::before{position:absolute;inset:calc(100% * 140 / 1820) auto auto 0;width:calc(100% * 804 / 2960);height:calc(100% * 694 / 1820)}
+.full-box .luna-air::before{content:"";background:url("web/orbit.webp") center/100% 100% no-repeat}
 /* The PNGs already show the native egg. Only paint the shell during the split. */
 .luna-target{position:absolute;pointer-events:none;left:var(--mx);top:var(--my);transform:translate(-50%,-50%);z-index:1}
 .shell{width:1.892%;aspect-ratio:2/3;border-radius:50% 50% 49% 49% / 64% 64% 36% 36%}
@@ -136,7 +141,8 @@ footer{padding-bottom:42px;color:var(--sub)}
   /* Matching edges along the gold stripe split as Luna emerges. */
   .hatching::before{clip-path:polygon(0 0,100% 0,100% 52%,90% 47%,71% 59%,50% 47%,29% 59%,10% 47%,0 52%);animation:lift-shell 1s ease-in both}
   .hatching::after{clip-path:polygon(0 52%,10% 47%,29% 59%,50% 47%,71% 59%,90% 47%,100% 52%,100% 100%,0 100%);animation:drop-shell 1s ease-in both}
-  .hatching + .luna-fly{animation:drift 7.8s .56s ease-in-out infinite backwards,flutter .315s ease-in-out infinite alternate,emerge .56s .28s ease-out both}
+  .hatching + .flight-path{animation-delay:.56s;animation-fill-mode:backwards}
+  .hatching + .flight-path .luna-fly{animation:flutter .315s ease-in-out infinite alternate,emerge .56s .28s ease-out both}
 }
 @keyframes wobble{0%,48%,100%{transform:rotate(0)}10%,30%{transform:rotate(-8deg)}20%,40%{transform:rotate(7deg)}}
 @keyframes lift-shell{
@@ -168,7 +174,7 @@ footer{padding-bottom:42px;color:var(--sub)}
 <nav><a href="#film">Film</a><a href="#app">Screenshots</a><a href="#jira">Jira</a><a href="#review">Review</a></nav></header>
 <main>
 <section id="film">
-<div><small>01:28 · 1080p</small>
+<div><small>01:28 · 720p</small>
 <h1>Natural <br><em>Selection</em></h1>
 <p>Three coding agents tackle a checkout bug. Two fixes compete. Which one survives both tests?</p>
 <a class="launch-luna" id="wake" href="#easter-egg">
@@ -177,7 +183,7 @@ footer{padding-bottom:42px;color:var(--sub)}
   <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
 </a>
 <div class="links"><a href="Natural-Selection.mp4">Open 1080p</a><a href="Natural-Selection-720p.mp4">Open 720p</a></div></div>
-<video aria-label="Natural Selection for Herdr" controls playsinline preload="metadata" poster="Cover.jpg" src="Natural-Selection.mp4"></video></section>
+<video aria-label="Natural Selection for Herdr" controls playsinline preload="none" poster="web/poster.webp" src="Natural-Selection-720p.mp4"></video></section>
 <section id="easter-egg" aria-labelledby="secret-title">
   <div class="egg-copy">
     <small>Herdr Skin Challenge · Easter egg</small>
@@ -195,13 +201,13 @@ footer{padding-bottom:42px;color:var(--sub)}
   </div>
   <div id="luna-stage">
     <a class="capture" data-phase="0" href="screenshots/12-easter-egg-clue.png" data-title="Easter egg · Field notes" aria-label="Enlarge the Easter egg clue">
-      <div class="image"><img src="screenshots/12-easter-egg-clue.png" width="2960" height="1820" alt="In Canopy, a painted turquoise egg sits above tab 2. The terminal explains how to hatch it."></div>
+      <div class="image"><img src="web/12-stage.webp" width="804" height="694" alt="In Canopy, a painted turquoise egg sits above tab 2. The terminal explains how to hatch it." decoding="async"></div>
     </a>
     <a class="capture" data-phase="1" href="screenshots/13-easter-egg-flight.png" data-title="Easter egg · Luna in flight" aria-label="Enlarge Luna in flight">
-      <div class="image"><img src="screenshots/13-easter-egg-flight.png" width="2960" height="1820" alt="The little luna moth flies above the atom. The demo terminal reveals a large pixel-art portrait of the moth."></div>
+      <div class="image"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="web/orbit.webp"><img src="web/13-stage.webp" width="804" height="694" alt="The little luna moth flies above the atom. The demo terminal reveals a large pixel-art portrait of the moth." decoding="async" fetchpriority="low"></picture></div>
     </a>
     <a class="capture" data-phase="2" href="screenshots/14-easter-egg-landing.png" data-title="Easter egg · Luna at rest" aria-label="Enlarge Luna at rest">
-      <div class="image"><img src="screenshots/14-easter-egg-landing.png" width="2960" height="1820" alt="Luna rests at the lower right of the orbit, above the DNA helix."></div>
+      <div class="image"><img src="web/14-stage.webp" width="804" height="694" alt="Luna rests at the lower right of the orbit, above the DNA helix." decoding="async" fetchpriority="low"></div>
     </a>
   </div>
   <p class="hint">In Herdr, turn on <strong>Sidebar artwork</strong> and <strong>Tab orbit</strong> under Settings → Look. Click the painted egg to hatch Luna. Right-click the DNA strand to reset.</p>
@@ -214,29 +220,29 @@ footer{padding-bottom:42px;color:var(--sub)}
     <button type="button" aria-pressed="false">Light</button></div></div>
     <p>Each number around the atom opens a tab, called a Variant. In LUNA-17, Hydrogen reproduced the bug, Sol is working on a fix and Sonnet is reviewing it. Variant 4 shows which fix passed both tests.</p>
     <a class="capture" href="screenshots/01-habitat-dark.png" data-title="Habitat in dark mode" aria-label="Enlarge Habitat in dark mode">
-    <div class="image"><img src="screenshots/01-habitat-dark.png" width="2960" height="1820" alt="Dark mode with three agents in Population, a painted egg above tab 2, checkout tests in tab 4 and Genome open." loading="eager"></div>
+    <div class="image"><img src="web/01.webp" srcset="web/01.webp 1184w, web/01@2x.webp 2368w" sizes="min(91vw, 1180px)" width="1184" height="728" alt="Dark mode with three agents in Population, a painted egg above tab 2, checkout tests in tab 4 and Genome open." decoding="async" loading="lazy" fetchpriority="low"></div>
     </a>
     <a class="capture" href="screenshots/02-habitat-light.png" data-title="Habitat in light mode" aria-label="Enlarge Habitat in light mode">
-    <div class="image"><img src="screenshots/02-habitat-light.png" width="2960" height="1820" alt="The same checkout project in light mode with two agents Adapting, one Dormant and Tests selected." loading="lazy"></div>
+    <div class="image"><img src="web/02.webp" srcset="web/02.webp 1184w, web/02@2x.webp 2368w" sizes="min(91vw, 1180px)" width="1184" height="728" alt="The same checkout project in light mode with two agents Adapting, one Dormant and Tests selected." decoding="async" loading="lazy" fetchpriority="low"></div>
     </a>
     </div><p class="hint">Captured in Herdr with simulated agent activity and real local tests. Select an image to enlarge it. Use the arrow keys to browse. <a class="find-luna" href="#easter-egg">Hatch the egg</a></p>
 <div class="shots"><article><a class="capture" href="screenshots/03-field-guide.png" data-title="Read the Field guide" aria-label="Enlarge Read the Field guide">
-    <div class="image" style="--ratio:742/488;--scale:199.4609%;--x:-49.7305%;--y:-43.2377%"><img src="screenshots/03-field-guide.png" width="2960" height="1820" alt="The Field guide pairs Habitat with Space, Variant with Tab, Population with Agents and Mutations with Changes." loading="lazy"></div>
+    <div class="image" style="--ratio:742/488"><img src="web/03-detail.webp" width="1184" height="779" alt="The Field guide pairs Habitat with Space, Variant with Tab, Population with Agents and Mutations with Changes." decoding="async" loading="lazy" fetchpriority="low"></div>
     </a><h3>Read the Field guide</h3><p>Open <strong>Field guide</strong> in the toolbar to translate the layout’s terms. Population lists agents across Habitats.</p></article><article><a class="capture" href="screenshots/04-layout-options.png" data-title="Make the layout yours" aria-label="Enlarge Make the layout yours">
-    <div class="image" style="--ratio:644/424;--scale:229.8137%;--x:-79.6584%;--y:-75.4717%"><img src="screenshots/04-layout-options.png" width="2960" height="1820" alt="Settings for the tab orbit, Natural Selection terms, sidebar art, terminal watermark and pane gaps." loading="lazy"></div>
+    <div class="image" style="--ratio:644/424"><img src="web/04-detail.webp" width="1184" height="780" alt="Settings for the tab orbit, Natural Selection terms, sidebar art, terminal watermark and pane gaps." decoding="async" loading="lazy" fetchpriority="low"></div>
     </a><h3>Make the layout yours</h3><p>In <strong>Settings → Look</strong>, switch the tab orbit, terminal artwork and sidebar artwork on or off. You can also use Herdr’s usual labels.</p></article></div></section>
 <section id="jira">
 <h2>From Jira to a Habitat</h2>
 <p>In this sample board, LUNA-17 goes to the Storefront Ecosystem. With Auto selected, Astra can assign work to Hydrogen, Sol or Sonnet. All nine tickets are fictional.</p><a class="capture" href="screenshots/05-jira-board.png" data-title="Jira board and ticket brief" aria-label="Enlarge Jira board and ticket brief">
-    <div class="image"><img src="screenshots/05-jira-board.png" width="2960" height="1820" alt="Three lanes of sample tickets beside the LUNA-17 brief, Storefront, Astra and the delegation controls." loading="lazy"></div>
+    <div class="image"><img src="web/05.webp" srcset="web/05.webp 1184w, web/05@2x.webp 2368w" sizes="min(91vw, 1180px)" width="1184" height="728" alt="Three lanes of sample tickets beside the LUNA-17 brief, Storefront, Astra and the delegation controls." decoding="async" loading="lazy" fetchpriority="low"></div>
     </a><div class="shots"><article><a class="capture" href="screenshots/06-agent-menu.png" data-title="Choose who works on a ticket" aria-label="Enlarge Choose who works on a ticket">
-    <div class="image" style="--ratio:349/346;--scale:424.0688%;--x:-13.7536%;--y:-37.5723%"><img src="screenshots/06-agent-menu.png" width="2960" height="1820" alt="The LUNA-17 dropdown lists Auto, Codex, Gemini and Claude Code." loading="lazy"></div>
+    <div class="image" style="--ratio:349/346"><img src="web/06-detail.webp" width="698" height="692" alt="The LUNA-17 dropdown lists Auto, Codex, Gemini and Claude Code." decoding="async" loading="lazy" fetchpriority="low"></div>
     </a><h3>Choose who works on a ticket</h3><p>Leave <strong>Auto</strong> selected for Astra, or choose Codex, Gemini or Claude Code directly on the ticket.</p></article><article><a class="capture" href="screenshots/07-model-menu.png" data-title="Set the model and effort" aria-label="Enlarge Set the model and effort">
-    <div class="image" style="--ratio:349/346;--scale:424.0688%;--x:-313.1805%;--y:-74.8555%"><img src="screenshots/07-model-menu.png" width="2960" height="1820" alt="The model menu for LUNA-14 lists Gemini 4 Hydrogen, Neon and Carbon with High effort selected." loading="lazy"></div>
+    <div class="image" style="--ratio:349/346"><img src="web/07-detail.webp" width="698" height="692" alt="The model menu for LUNA-14 lists Gemini 4 Hydrogen, Neon and Carbon with High effort selected." decoding="async" loading="lazy" fetchpriority="low"></div>
     </a><h3>Set the model and effort</h3><p>Each ticket remembers its own choices. Here, LUNA-14 uses <strong>Gemini 4 Hydrogen</strong> at High effort while LUNA-17 stays on Auto.</p></article><article><a class="capture" href="screenshots/08-plan-only.png" data-title="Start with a read-only plan" aria-label="Enlarge Start with a read-only plan">
-    <div class="image" style="--ratio:338/198;--scale:437.8698%;--x:-324.5562%;--y:-315.6566%"><img src="screenshots/08-plan-only.png" width="2960" height="1820" alt="LUNA-14 has Plan selected. Review and Do work are unchecked. The panel confirms read-only analysis." loading="lazy"></div>
+    <div class="image" style="--ratio:338/198"><img src="web/08-detail.webp" width="676" height="396" alt="LUNA-14 has Plan selected. Review and Do work are unchecked. The panel confirms read-only analysis." decoding="async" loading="lazy" fetchpriority="low"></div>
     </a><h3>Start with a read-only plan</h3><p>Select only <strong>Plan</strong> for analysis without edits. Add <strong>Do work</strong> for implementation in a separate worktree and <strong>Review</strong> for a follow-up check.</p></article><article><a class="capture" href="screenshots/09-agent-actions.png" data-title="Set permissions for new sessions" aria-label="Enlarge Set permissions for new sessions">
-    <div class="image" style="--ratio:710/416;--scale:208.4507%;--x:-54.2254%;--y:-59.3750%"><img src="screenshots/09-agent-actions.png" width="2960" height="1820" alt="The Agent actions dialog shows Full auto, Limited and Manual. Limited is selected." loading="lazy"></div>
+    <div class="image" style="--ratio:710/416"><img src="web/09-detail.webp" width="1184" height="694" alt="The Agent actions dialog shows Full auto, Limited and Manual. Limited is selected." decoding="async" loading="lazy" fetchpriority="low"></div>
     </a><h3>Set permissions for new sessions</h3><p>Open <strong>Agent actions</strong> from the toolbar or command palette. Limited allows routine edits and can ask for additional access. Existing sessions keep their settings.</p></article></div></section><section id="review"><div class="compare">
     <div class="heading"><h2>Review the fix</h2>
     <div class="switch" role="group" aria-label="Review the fix screenshot">
@@ -244,10 +250,10 @@ footer{padding-bottom:42px;color:var(--sub)}
     <button type="button" aria-pressed="false">Isolate</button></div></div>
     <p>The button lock still allowed two orders after a retry. Reusing the checkout key returned the original order. Compare the Git diff in <strong>Mutations</strong> with <strong>Isolate</strong>, which hides both side panels until you choose Restore.</p>
     <a class="capture" href="screenshots/10-mutations.png" data-title="Mutations and test results" aria-label="Enlarge Mutations and test results">
-    <div class="image"><img src="screenshots/10-mutations.png" width="2960" height="1820" alt="Light mode with four passing local tests next to the checkout.py diff that reuses the existing order." loading="lazy"></div>
+    <div class="image"><img src="web/10.webp" srcset="web/10.webp 1184w, web/10@2x.webp 2368w" sizes="min(91vw, 1180px)" width="1184" height="728" alt="Light mode with four passing local tests next to the checkout.py diff that reuses the existing order." decoding="async" loading="lazy" fetchpriority="low"></div>
     </a>
     <a class="capture" href="screenshots/11-isolate.png" data-title="Isolate with the side panels hidden" aria-label="Enlarge Isolate with the side panels hidden">
-    <div class="image"><img src="screenshots/11-isolate.png" width="2960" height="1820" alt="A terminal fills the workspace with the checkout and database changes. Restore is visible at the top right." loading="lazy"></div>
+    <div class="image"><img src="web/11.webp" srcset="web/11.webp 1184w, web/11@2x.webp 2368w" sizes="min(91vw, 1180px)" width="1184" height="728" alt="A terminal fills the workspace with the checkout and database changes. Restore is visible at the top right." decoding="async" loading="lazy" fetchpriority="low"></div>
     </a>
     </div></section>
 
@@ -290,7 +296,13 @@ let current = 0;
 function show(index, hatch = false) {
   current = (index + screens.length) % screens.length;
   const link = screens[current];
-  full.src = original.href = link.href;
+  // The responsive viewer uses the same cached previews as the page. Open PNG
+  // still targets the untouched, full-resolution Herdr capture.
+  original.href = link.href;
+  const preview = 'web/' + numberOf(link);
+  full.sizes = 'min(88vw, 112vh)';
+  full.srcset = preview + '.webp 1184w, ' + preview + '@2x.webp 2368w';
+  full.src = preview + '.webp';
   inspectStage(link, hatch);
   full.alt = link.querySelector('img').alt;
   title.textContent = (current+1) + ' / ' + screens.length + '   ·   ' + link.dataset.title;
@@ -353,7 +365,10 @@ function flight(element, on, hatch) {
       egg.classList.add('hatching');
       air.append(egg);
     }
-    air.append(moth);
+    const path = document.createElement('span');
+    path.className = 'flight-path';
+    path.append(moth);
+    air.append(path);
     element.append(air);
   } else if (!on && layer) layer.remove();
 }

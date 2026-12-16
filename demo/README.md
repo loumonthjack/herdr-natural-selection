@@ -33,6 +33,19 @@ bash source/export.sh
 
 The first command checks the six counts and updates `source/results.h`. The export repeats the checks, builds the animation and score, and writes both MP4s and the cover inside `source/`. The distributed videos above stay intact. For a single frame, run `cd source && sh build && ./film 16` to produce `scene-16.png`.
 
+## Update the web demo
+
+The player requests the 720p film when you press Play. **Open 1080p** opens the full-resolution version. The gallery uses WebP previews and **Open PNG** links to the original captures.
+
+Edit `demo/index.html` for both the offline demo and GitHub Pages. After changing it, the cover or the screenshots, run the following from the repository root with Node.js 22 or later.
+
+```sh
+npm install --no-save --package-lock=false --ignore-scripts sharp@0.34.5
+node demo/source/build-web.mjs
+```
+
+Commit the generated root `index.html` and `demo/web/` together with the source changes. The two pages use different relative paths so both work without a redirect. The WebP crops assume 2960 × 1820 screenshots. Check the gallery and Luna’s position if you change the capture geometry.
+
 ## Easter egg for the Herdr Skin Challenge
 
 Open the [demo](index.html) and select **Hatch the egg** beside the film. The painted shell splits open and Luna flies around the atom. In the [orbit close-up](index.html#easter-egg), select the DNA strand to let her land. Select **Reset** to hatch the egg again. **Open pixel-art reveal** shows the full Herdr window. Keyboard users can Tab to each button and press Enter.
